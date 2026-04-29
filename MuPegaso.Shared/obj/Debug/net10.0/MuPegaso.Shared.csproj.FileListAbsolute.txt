@@ -1,0 +1,11 @@
+E:\MuPegaso_Project\src\MuPegaso.Shared\bin\Debug\net10.0\MuPegaso.Shared.deps.json
+E:\MuPegaso_Project\src\MuPegaso.Shared\bin\Debug\net10.0\MuPegaso.Shared.dll
+E:\MuPegaso_Project\src\MuPegaso.Shared\bin\Debug\net10.0\MuPegaso.Shared.pdb
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.GeneratedMSBuildEditorConfig.editorconfig
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.AssemblyInfoInputs.cache
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.AssemblyInfo.cs
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.csproj.CoreCompileInputs.cache
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.dll
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\refint\MuPegaso.Shared.dll
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.pdb
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\ref\MuPegaso.Shared.dll
