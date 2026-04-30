@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\MuPegaso_Project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Services\\IPvPEventService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\MuPegaso.Shared\\Services\\IPvPEventService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PvPLeaderboard.cs",
+              "DocumentMoniker": "E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs",
+              "RelativeDocumentMoniker": "src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs",
+              "ToolTip": "E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs",
+              "RelativeToolTip": "src\\MuPegaso.Shared\\Models\\PvPLeaderboard.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAIwDkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T20:08:39.525Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IPvPEventService.cs",
+              "DocumentMoniker": "E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Services\\IPvPEventService.cs",
+              "RelativeDocumentMoniker": "src\\MuPegaso.Shared\\Services\\IPvPEventService.cs",
+              "ToolTip": "E:\\MuPegaso_Project\\src\\MuPegaso.Shared\\Services\\IPvPEventService.cs",
+              "RelativeToolTip": "src\\MuPegaso.Shared\\Services\\IPvPEventService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwCYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-29T20:08:18.781Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

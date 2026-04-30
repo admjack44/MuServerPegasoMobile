@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\MuPegaso.DataServer",
+    "\\src\\MuPegaso.DataServer\\Network",
+    "\\src\\MuPegaso.GameServer",
+    "\\src\\MuPegaso.GameServer\\Network",
+    "\\src\\MuPegaso.GameServer\\World"
+  ],
+  "SelectedNode": "\\src\\MuPegaso.GameServer\\Program.cs",
+  "PreviewInSolutionExplorer": false
+}

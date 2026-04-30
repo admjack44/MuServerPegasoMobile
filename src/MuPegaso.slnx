@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MuPegaso.DataServer/MuPegaso.DataServer.csproj" />
+  <Project Path="MuPegaso.GameServer/MuPegaso.GameServer.csproj" />
+  <Project Path="MuPegaso.Shared/MuPegaso.Shared.csproj" />
+</Solution>
