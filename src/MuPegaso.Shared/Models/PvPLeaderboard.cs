@@ -134,7 +134,7 @@ namespace MuPegaso.Shared.Models
         public int TotalDeaths { get; set; }
         public int TotalKills { get; set; }
         
-        public PvPLeaderboardEntry SeasonChampion { get; set; }
+        public PvPLeaderboardEntry SeasonChampion { get; set; } = new();
         public List<PvPLeaderboardEntry> RewardedPlayers { get; set; } = new();
     }
 

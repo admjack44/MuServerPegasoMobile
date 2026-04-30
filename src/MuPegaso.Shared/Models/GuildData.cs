@@ -41,13 +41,13 @@ namespace MuPegaso.Shared.Models
         /// <summary>
         /// Busca un miembro por nombre.
         /// </summary>
-        public GuildMember FindMember(string characterName) => 
+        public GuildMember? FindMember(string characterName) => 
             Members.FirstOrDefault(m => m.CharacterName == characterName);
         
         /// <summary>
         /// Busca un miembro por ID.
         /// </summary>
-        public GuildMember FindMemberById(int characterId) => 
+        public GuildMember? FindMemberById(int characterId) => 
             Members.FirstOrDefault(m => m.CharacterId == characterId);
     }
 

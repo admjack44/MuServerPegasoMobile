@@ -1,0 +1,19 @@
+# Archivos de compilación
+bin/
+obj/
+publish/
+
+# Logs y bases de datos locales
+logs/
+*.log
+*.db
+
+# VS Code y Visual Studio
+.vscode/
+.vs/
+*.user
+*.suo
+
+# Archivos temporales de Unity (si aplica a esta carpeta)
+Library/
+Temp/

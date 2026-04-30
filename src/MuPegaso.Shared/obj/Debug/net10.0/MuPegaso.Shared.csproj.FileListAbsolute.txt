@@ -9,3 +9,4 @@ E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.dll
 E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\refint\MuPegaso.Shared.dll
 E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.pdb
 E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\ref\MuPegaso.Shared.dll
+E:\MuPegaso_Project\src\MuPegaso.Shared\obj\Debug\net10.0\MuPegaso.Shared.sourcelink.json

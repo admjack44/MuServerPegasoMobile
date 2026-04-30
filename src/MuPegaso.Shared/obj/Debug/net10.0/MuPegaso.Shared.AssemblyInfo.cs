@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MuPegaso.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83a945690ea0e72f00807695ab5377d07302e3b8")]
 [assembly: System.Reflection.AssemblyProductAttribute("MuPegaso.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MuPegaso.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

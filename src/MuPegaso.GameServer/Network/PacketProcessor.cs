@@ -8,6 +8,8 @@ using MuPegaso.GameServer.Persistence;
 using MuPegaso.Shared.Network;
 using MuPegaso.GameServer.World;
 using MuPegaso.Shared;
+using MuPegaso.Shared.Config;
+using MuPegaso.Shared.Services;
 
 namespace MuPegaso.GameServer.Network
 {
@@ -17,6 +19,8 @@ namespace MuPegaso.GameServer.Network
         private readonly CombatService _combatService;
         private readonly DropManager _dropManager;
         private readonly SkillSlotStore _skillSlotStore;
+        private readonly ItemTableService _itemTableService;
+        private readonly SkillTableService _skillTableService;
         private static int _nextWorldObjectId = 100000;
         private static readonly ConcurrentDictionary<int, WorldDropObject> _worldDrops = new();
 
@@ -33,12 +37,16 @@ namespace MuPegaso.GameServer.Network
             EntityManager entities,
             CombatService combatService,
             DropManager dropManager,
-            SkillSlotStore skillSlotStore)
+            SkillSlotStore skillSlotStore,
+            ItemTableService itemTableService,
+            SkillTableService skillTableService)
         {
             _entities = entities;
             _combatService = combatService;
             _dropManager = dropManager;
             _skillSlotStore = skillSlotStore;
+            _itemTableService = itemTableService;
+            _skillTableService = skillTableService;
         }
 
         public async Task Process(ClientSession session, OpCode code, BinaryReader reader)
@@ -194,7 +202,206 @@ namespace MuPegaso.GameServer.Network
                         await HandlePickObjectAsync(picker, objectId);
                     }
                     break;
+
+                case OpCode.C_EquipItem:
+                    {
+                        int characterId = reader.ReadInt32();
+                        int inventorySlot = reader.ReadInt32();
+                        int equipmentSlot = reader.ReadInt32();
+                        int? requestId = (reader.BaseStream.Length - reader.BaseStream.Position) >= 4
+                            ? reader.ReadInt32()
+                            : null;
+
+                        await HandleEquipItemAsync(session, characterId, inventorySlot, equipmentSlot, requestId);
+                    }
+                    break;
             }
+        }
+
+        private async Task HandleEquipItemAsync(ClientSession session, int characterId, int inventorySlot, int equipmentSlot, int? requestId)
+        {
+            if (!_entities.Players.TryGetValue(session.PlayerId, out var player) || player.Character?.Data == null)
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.InvalidSession, "Invalid session.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (characterId != session.PlayerId)
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.CharacterMismatch, "Character mismatch.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (inventorySlot < 0 || inventorySlot >= ItemConstants.MaxInventorySlots)
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.InvalidInventorySlot, "Invalid inventory slot.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            var inventory = ParseInventory(player.Character.Data.Inventory);
+            EnsureInventorySize(inventory, ItemConstants.MaxInventorySlots);
+            int itemId = inventory[inventorySlot];
+            if (itemId <= 0)
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.ItemNotFound, "No item in source slot.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (!_itemTableService.TryGetById(itemId, out var itemEntry))
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.ItemNotFound, "Item does not exist in table.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (!IsEquipmentSlotAllowed(equipmentSlot, itemEntry))
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.InvalidEquipmentSlot, "Item cannot be equipped in this slot.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (!itemEntry.SupportsClass(player.Character.Data.Class))
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.ItemNotAllowedForClass, "Class is not allowed for this item.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            if (!_itemTableService.CanCharacterUse(
+                    itemId,
+                    player.Character.Data.Class,
+                    player.Character.Data.Level,
+                    player.Character.Data.Str,
+                    player.Character.Data.Agi,
+                    player.Character.Data.Ene,
+                    player.Character.Data.Vit,
+                    player.Character.Data.Cmd))
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.RequirementsNotMet, "Requirements not met.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            int currentEquipped = player.EquippedItems.TryGetValue(equipmentSlot, out var equippedValue) ? equippedValue : 0;
+            if (currentEquipped == itemId)
+            {
+                await SendEquipResultAsync(session, false, EquipErrorCodes.DuplicateEquip, "Item already equipped in target slot.", 0, requestId, Array.Empty<(byte, int, int)>(), Array.Empty<(string, long)>());
+                return;
+            }
+
+            inventory[inventorySlot] = currentEquipped;
+            player.EquippedItems[equipmentSlot] = itemId;
+            player.SetInventory(SerializeInventory(inventory));
+
+            int appliedSkillId = 0;
+            if (itemEntry.IsWeaponLike())
+            {
+                int candidateSkill = itemEntry.SkillIndex;
+                if (candidateSkill > 0 && _skillTableService.Exists(candidateSkill))
+                {
+                    player.EquippedWeaponSkillIndex = candidateSkill;
+                    appliedSkillId = candidateSkill;
+                }
+            }
+
+            int previousCp = player.Character.Data.CombatPower;
+            player.Character.Data.CombatPower = CalculateCombatPower(player);
+
+            var inventoryDelta = new List<(byte, int, int)>
+            {
+                (0, inventorySlot, inventory[inventorySlot]),
+                (1, equipmentSlot, itemId)
+            };
+
+            var statsDelta = new List<(string, long)>();
+            if (previousCp != player.Character.Data.CombatPower)
+                statsDelta.Add(("CombatPower", player.Character.Data.CombatPower));
+            if (appliedSkillId > 0)
+                statsDelta.Add(("WeaponSkill", appliedSkillId));
+
+            await SendEquipResultAsync(session, true, EquipErrorCodes.None, "OK", appliedSkillId, requestId, inventoryDelta, statsDelta);
+            await SendStatsUpdateAsync(session, player);
+        }
+
+        private static bool IsEquipmentSlotAllowed(int equipmentSlot, ItemTableEntry entry)
+        {
+            if (equipmentSlot < 0 || equipmentSlot >= ItemConstants.MaxEquipSlots)
+                return false;
+
+            if (entry.Slot > 0)
+                return entry.Slot == equipmentSlot;
+
+            if (entry.IsWeaponLike())
+                return equipmentSlot == 0 || equipmentSlot == 1;
+
+            return true;
+        }
+
+        private static List<int> ParseInventory(string raw)
+        {
+            var list = new List<int>();
+            if (string.IsNullOrWhiteSpace(raw))
+                return list;
+
+            string[] parts = raw.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            foreach (string part in parts)
+            {
+                if (int.TryParse(part, out int value))
+                    list.Add(value);
+                else
+                    list.Add(0);
+            }
+            return list;
+        }
+
+        private static void EnsureInventorySize(List<int> inventory, int size)
+        {
+            while (inventory.Count < size)
+                inventory.Add(0);
+        }
+
+        private static string SerializeInventory(List<int> inventory)
+        {
+            return string.Join(",", inventory);
+        }
+
+        private static int CalculateCombatPower(Player player)
+        {
+            int basePower = player.Character.Data.Level + player.Character.Data.Str + player.Character.Data.Agi + player.Character.Data.Vit + player.Character.Data.Ene + player.Character.Data.Cmd;
+            int equipBonus = player.EquippedItems.Count * 10;
+            return Math.Max(0, basePower + equipBonus);
+        }
+
+        private static async Task SendEquipResultAsync(
+            ClientSession session,
+            bool success,
+            int errorCode,
+            string message,
+            int appliedSkillId,
+            int? requestId,
+            IReadOnlyList<(byte Scope, int Slot, int ItemId)> inventoryDelta,
+            IReadOnlyList<(string Stat, long Value)> statsDelta)
+        {
+            await session.Send(PacketFactory.Create(OpCode.S_EquipItemResult, bw =>
+            {
+                bw.Write(success);
+                bw.Write(errorCode);
+                bw.Write(message ?? string.Empty);
+                bw.Write(appliedSkillId);
+                bw.Write(requestId ?? 0);
+
+                bw.Write(inventoryDelta.Count);
+                for (int i = 0; i < inventoryDelta.Count; i++)
+                {
+                    bw.Write(inventoryDelta[i].Scope);
+                    bw.Write(inventoryDelta[i].Slot);
+                    bw.Write(inventoryDelta[i].ItemId);
+                }
+
+                bw.Write(statsDelta.Count);
+                for (int i = 0; i < statsDelta.Count; i++)
+                {
+                    bw.Write(statsDelta[i].Stat);
+                    bw.Write(statsDelta[i].Value);
+                }
+            }));
         }
 
         private async Task<CharacterData?> FetchCharacterFromDataServer(string name)

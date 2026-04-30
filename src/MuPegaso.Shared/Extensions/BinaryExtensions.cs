@@ -60,7 +60,7 @@ namespace MuPegaso.Shared.Extensions
         /// <summary>
         /// Lee CharacterData completo.
         /// </summary>
-        public static CharacterData ReadCharacterData(this BinaryReader reader)
+        public static CharacterData? ReadCharacterData(this BinaryReader reader)
         {
             try
             {

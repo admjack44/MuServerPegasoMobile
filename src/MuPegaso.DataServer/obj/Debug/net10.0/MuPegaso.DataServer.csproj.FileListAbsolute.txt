@@ -37,3 +37,4 @@ E:\MuPegaso_Project\src\MuPegaso.DataServer\obj\Debug\net10.0\refint\MuPegaso.Da
 E:\MuPegaso_Project\src\MuPegaso.DataServer\obj\Debug\net10.0\MuPegaso.DataServer.pdb
 E:\MuPegaso_Project\src\MuPegaso.DataServer\obj\Debug\net10.0\MuPegaso.DataServer.genruntimeconfig.cache
 E:\MuPegaso_Project\src\MuPegaso.DataServer\obj\Debug\net10.0\ref\MuPegaso.DataServer.dll
+E:\MuPegaso_Project\src\MuPegaso.DataServer\obj\Debug\net10.0\MuPegaso.DataServer.sourcelink.json

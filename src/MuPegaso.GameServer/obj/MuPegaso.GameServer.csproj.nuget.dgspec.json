@@ -8,7 +8,7 @@
       "version": "1.0.0",
       "restore": {
         "projectUniqueName": "E:\\MuPegaso_Project\\src\\MuPegaso.GameServer\\MuPegaso.GameServer.csproj",
-        "projectName": "MuPegaso.GameServer",
+        "projectName": "GS_Pegaso",
         "projectPath": "E:\\MuPegaso_Project\\src\\MuPegaso.GameServer\\MuPegaso.GameServer.csproj",
         "packagesPath": "C:\\Users\\jacke\\.nuget\\packages\\",
         "outputPath": "E:\\MuPegaso_Project\\src\\MuPegaso.GameServer\\obj\\",

@@ -28,6 +28,8 @@ namespace MuPegaso.Shared.Network
         SkillSlotsUpdate = 0x40,
         SkillSlotsSave = 0x41,
         SaveSkillKeybind = 0x42,
+        EquipItemRequest = 0x43,
+        EquipItemResult = 0x44,
 
         // Legacy aliases for backward compatibility
         C_Login = LoginRequest,
@@ -48,7 +50,9 @@ namespace MuPegaso.Shared.Network
         C_PickObject = PickObject,
         S_SkillSlotsUpdate = SkillSlotsUpdate,
         C_SkillSlotsSave = SkillSlotsSave,
-        C_SaveSkillKeybind = SaveSkillKeybind
+        C_SaveSkillKeybind = SaveSkillKeybind,
+        C_EquipItem = EquipItemRequest,
+        S_EquipItemResult = EquipItemResult
     }
 
     public static class PacketFactory

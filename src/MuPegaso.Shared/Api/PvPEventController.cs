@@ -128,7 +128,7 @@ namespace MuPegaso.Shared.Api
     /// </summary>
     public class CreateEventRequest
     {
-        public string EventName { get; set; }
+        public string EventName { get; set; } = string.Empty;
         public PvPEventType EventType { get; set; }
         public int MinLevel { get; set; }
         public int MaxLevel { get; set; }
@@ -160,7 +160,7 @@ namespace MuPegaso.Shared.Api
     public class EnqueueRequest
     {
         public int CharacterId { get; set; }
-        public string CharacterName { get; set; }
+        public string CharacterName { get; set; } = string.Empty;
         public CharacterClass Class { get; set; }
         public int Level { get; set; }
         public int CombatPower { get; set; }
@@ -186,7 +186,7 @@ namespace MuPegaso.Shared.Api
     public class PlayerPvPStats
     {
         public int CharacterId { get; set; }
-        public string CharacterName { get; set; }
+        public string CharacterName { get; set; } = string.Empty;
         public int TotalMatches { get; set; }
         public int Wins { get; set; }
         public int Losses { get; set; }
@@ -204,8 +204,8 @@ namespace MuPegaso.Shared.Api
     public class ApiResponse<T>
     {
         public bool Success { get; set; }
-        public T Data { get; set; }
-        public string Message { get; set; }
+        public T Data { get; set; } = default!;
+        public string Message { get; set; } = string.Empty;
         public int ErrorCode { get; set; }
         public DateTime Timestamp { get; set; } = DateTime.UtcNow;
 
@@ -222,7 +222,7 @@ namespace MuPegaso.Shared.Api
             new(true, data, message);
 
         public static ApiResponse<T> ErrorResponse(string message, int errorCode = 1) =>
-            new(false, default, message) { ErrorCode = errorCode };
+            new(false, default!, message) { ErrorCode = errorCode };
     }
 
     #endregion

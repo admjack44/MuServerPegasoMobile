@@ -107,7 +107,7 @@ namespace MuPegaso.Shared.Models
         /// <summary>
         /// Obtiene el jugador más antiguo en la cola.
         /// </summary>
-        public QueuedPlayer GetOldestPlayer()
+        public QueuedPlayer? GetOldestPlayer()
         {
             return QueuedPlayers.OrderBy(p => p.QueuedAt).FirstOrDefault();
         }

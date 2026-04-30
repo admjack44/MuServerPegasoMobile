@@ -14,7 +14,7 @@ namespace MuPegaso.Shared.Models
         public int DestinationServerId { get; set; }
         public CrossServerMessageType MessageType { get; set; }
         public DateTime Timestamp { get; set; }
-        public byte[] Payload { get; set; }
+        public byte[] Payload { get; set; } = Array.Empty<byte>();
         public bool IsAcknowledged { get; set; }
         public int RetryCount { get; set; }
         
@@ -54,7 +54,7 @@ namespace MuPegaso.Shared.Models
         /// <summary>
         /// Deserializa el mensaje desde bytes.
         /// </summary>
-        public static CrossServerMessage Deserialize(byte[] data)
+        public static CrossServerMessage? Deserialize(byte[] data)
         {
             try
             {

@@ -6,9 +6,17 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>GS_Pegaso</AssemblyName>
+    <RootNamespace>GS_Pegaso</RootNamespace>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <ApplicationIcon>..\..\branding\GS_Pegaso.ico</ApplicationIcon>
+    <Company>Mu Pegaso Studio</Company>
+    <Product>GS Pegaso</Product>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <InformationalVersion>1.0.0+release</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

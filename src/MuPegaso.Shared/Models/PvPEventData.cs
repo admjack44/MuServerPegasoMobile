@@ -82,7 +82,7 @@ namespace MuPegaso.Shared.Models
         /// <summary>
         /// Obtiene el equipo ganador.
         /// </summary>
-        public PvPTeam GetWinningTeam()
+        public PvPTeam? GetWinningTeam()
         {
             return WinningTeamId == 0 ? TeamAlpha : WinningTeamId == 1 ? TeamBeta : null;
         }
@@ -203,7 +203,7 @@ namespace MuPegaso.Shared.Models
         /// <summary>
         /// Obtiene un miembro por ID.
         /// </summary>
-        public PvPParticipant GetMember(int characterId) =>
+        public PvPParticipant? GetMember(int characterId) =>
             Members.FirstOrDefault(m => m.CharacterId == characterId);
         
         /// <summary>

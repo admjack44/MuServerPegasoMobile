@@ -5,6 +5,7 @@ using MuPegaso.GameServer.Combat;
 using MuPegaso.GameServer.Drop;
 using MuPegaso.GameServer.Persistence;
 using MuPegaso.Shared.Network;
+using MuPegaso.Shared.Services;
 using MuPegaso.GameServer.World;
 
 namespace MuPegaso.GameServer.Network
@@ -29,11 +30,13 @@ namespace MuPegaso.GameServer.Network
             EntityManager entities,
             CombatService combatService,
             DropManager dropManager,
-            SkillSlotStore skillSlotStore)
+            SkillSlotStore skillSlotStore,
+            ItemTableService itemTableService,
+            SkillTableService skillTableService)
         {
             _listener = new TcpListener(IPAddress.Any, port);
             _entities = entities;
-            _processor = new PacketProcessor(entities, combatService, dropManager, skillSlotStore);
+            _processor = new PacketProcessor(entities, combatService, dropManager, skillSlotStore, itemTableService, skillTableService);
         }
 
         public async Task Run()

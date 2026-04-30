@@ -87,6 +87,8 @@ namespace MuPegaso.GameServer.World
         public ClientSession? Session { get; set; }
         internal long LastPersistUnixMs { get; set; }
         internal long LastAttackUnixMs { get; set; }
+        public Dictionary<int, int> EquippedItems { get; } = new();
+        public int EquippedWeaponSkillIndex { get; set; }
 
         public void AddZen(long value) => Character.SetZen(Character.Data.Zen + value);
         public void AddExperience(long value) => Character.SetExperience(Character.Data.Experience + value);

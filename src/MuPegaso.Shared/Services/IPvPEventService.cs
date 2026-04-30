@@ -180,7 +180,7 @@ namespace MuPegaso.Shared.Services
     public class Result<T>
     {
         public bool Success { get; set; }
-        public T Data { get; set; }
+        public T Data { get; set; } = default!;
         public string Message { get; set; } = "";
         public int ErrorCode { get; set; }
         
